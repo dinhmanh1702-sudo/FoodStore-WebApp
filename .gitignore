@@ -1,0 +1,8 @@
+# .NET Build artifacts
+Backend/bin/
+Backend/obj/
+.vs/
+.vscode/
+
+# Sensitive configuration
+Backend/appsettings.json

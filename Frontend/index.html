@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Store | Đồ ăn ngon mỗi ngày</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="#"><span class="logo-mark">F</span> Food<span>Store.</span></a>
+      <nav id="navLinks">
+        <a class="active" href="#home">Trang chủ</a>
+        <a href="#menu">Thực đơn</a>
+        <a href="#about">Giới thiệu</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="account-button" id="openAuth">👤 <span id="accountLabel">Tài khoản</span></button>
+        <button class="cart-button" id="openCart" aria-label="Mở giỏ hàng">🛒 <span>Giỏ hàng</span><b id="cartCount">0</b></button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow">NGON MIỆNG • TIỆN LỢI • NHANH CHÓNG</span>
+          <h1>Món ngon mỗi ngày,<br><em>vị ngon trọn vẹn.</em></h1>
+          <p>Khám phá thực đơn đa dạng với những món ăn hấp dẫn, được chuẩn bị dành riêng cho bạn.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#menu">Khám phá thực đơn <span>→</span></a>
+            <a class="btn btn-light" href="#about">Về chúng tôi</a>
+          </div>
+          <div class="hero-note"><span>★ ★ ★ ★ ★</span> <b>4.9/5</b> từ khách hàng yêu thích món ngon</div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-circle"></div>
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900&auto=format&fit=crop&q=85" alt="Bữa ăn ngon nhiều màu sắc">
+          <div class="floating-card"><span>🔥</span><div><b>Món ngon hôm nay</b><small>Tươi ngon mỗi ngày</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section categories-section">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">BẠN MUỐN ĂN GÌ?</span><h2>Danh mục món ăn</h2></div>
+          <p>Lựa chọn món ăn yêu thích của bạn</p>
+        </div>
+        <div class="category-list" id="categoryList">
+          <button class="category active" data-category="all"><span>🍽️</span>Tất cả</button>
+          <button class="category" data-category="rice"><span>🍚</span>Cơm</button>
+          <button class="category" data-category="noodle"><span>🍜</span>Phở & Bún</button>
+          <button class="category" data-category="snack"><span>🍟</span>Đồ ăn vặt</button>
+          <button class="category" data-category="drink"><span>🥤</span>Đồ uống</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-heading menu-heading">
+          <div><span class="eyebrow">THỰC ĐƠN CỦA CHÚNG TÔI</span><h2>Món ăn nổi bật</h2></div>
+          <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Tìm món ăn bạn thích..."></div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+        <p class="empty-state" id="emptyState" hidden>Không tìm thấy món ăn phù hợp. Bạn thử từ khóa khác nhé!</p>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </section>
+
+    <section class="promo" id="about">
+      <div class="container promo-inner">
+        <div><span class="eyebrow">FOOD STORE</span><h2>Ăn ngon hơn,<br>vui mỗi ngày.</h2><p>Đa dạng lựa chọn, giá cả hợp lý và trải nghiệm đặt món đơn giản.</p></div>
+        <div class="promo-stats"><div><b>30+</b><span>Món ăn hấp dẫn</span></div><div><b>100%</b><span>Chăm chút chất lượng</span></div><div><b>24/7</b><span>Sẵn sàng phục vụ</span></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact"><div class="container footer-inner"><a class="logo" href="#"><span class="logo-mark">F</span> Food<span>Store.</span></a><p>© 2026 Food Store. Website phục vụ bài tập học phần Phát triển ứng dụng Web.</p><a href="mailto:foodstore@example.com">Liên hệ với chúng tôi</a></div></footer>
+
+  <!-- GIỎ HÀNG & ĐẶT HÀNG THỰC TẾ -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Giỏ hàng">
+    <div class="drawer-header"><div><span class="eyebrow">ĐƠN HÀNG CỦA BẠN</span><h2>Giỏ hàng</h2></div><button id="closeCart" class="close-button">×</button></div>
+    <div id="cartItems" class="cart-items"><p class="cart-empty">Giỏ hàng đang trống.</p></div>
+    <div class="cart-bottom">
+      <div class="checkout-inputs">
+        <input type="tel" id="checkoutPhone" placeholder="Số điện thoại nhận hàng *" required>
+        <input type="text" id="checkoutAddress" placeholder="Địa chỉ giao hàng chi tiết *" required>
+      </div>
+      <div class="total-line"><span>Tạm tính</span><b id="cartTotal">0đ</b></div>
+      <button class="btn btn-primary checkout" id="checkoutBtn">Xác nhận đặt hàng</button>
+    </div>
+  </aside>
+
+  <!-- MODAL ĐĂNG NHẬP / ĐĂNG KÝ -->
+  <div class="auth-overlay" id="authOverlay">
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="close-button auth-close" id="closeAuth" aria-label="Đóng">×</button>
+      <div class="auth-brand"><span class="logo-mark">F</span></div>
+      <span class="eyebrow">CHÀO MỪNG ĐẾN VỚI FOOD STORE</span>
+      <h2 id="authTitle">Đăng nhập</h2>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">Đăng nhập</button>
+        <button class="auth-tab" data-auth-tab="register">Đăng ký</button>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <label>Email<input type="email" id="loginEmail" placeholder="name@example.com" required></label>
+        <label>Mật khẩu<input type="password" id="loginPassword" placeholder="Nhập mật khẩu" required minlength="6"></label>
+        <button class="btn btn-primary auth-submit" type="submit">Đăng nhập</button>
+      </form>
+      <form id="registerForm" class="auth-form" hidden>
+        <label>Họ và tên<input type="text" id="registerName" placeholder="Nguyễn Văn A" required minlength="2"></label>
+        <label>Email<input type="email" id="registerEmail" placeholder="name@example.com" required></label>
+        <label>Mật khẩu<input type="password" id="registerPassword" placeholder="Tối thiểu 6 ký tự" required minlength="6"></label>
+        <button class="btn btn-primary auth-submit" type="submit">Tạo tài khoản</button>
+        <p class="auth-hint">Tài khoản đăng ký mới mặc định là Khách hàng.</p>
+      </form>
+    </section>
+  </div>
+
+  <!-- MODAL HỒ SƠ CÁ NHÂN & LỊCH SỬ ĐƠN HÀNG -->
+  <div class="auth-overlay" id="profileOverlay">
+    <section class="auth-modal profile-modal" role="dialog" aria-modal="true">
+      <button class="close-button auth-close" id="closeProfile" aria-label="Đóng">×</button>
+      <span class="eyebrow" id="profileRoleBadge">KHÁCH HÀNG</span>
+      <h2>Tài khoản của bạn</h2>
+      <form id="profileForm" class="auth-form">
+        <label>Email (Không thể đổi)<input type="email" id="profileEmail" disabled></label>
+        <label>Họ và tên<input type="text" id="profileName" required minlength="2"></label>
+        <label>Đổi mật khẩu mới (Bỏ trống nếu không đổi)<input type="password" id="profileNewPass" placeholder="Tối thiểu 6 ký tự" minlength="6"></label>
+        <div class="profile-actions">
+          <button class="btn btn-primary" type="submit">Lưu thay đổi</button>
+          <button class="btn btn-light" type="button" id="openAdminFromProfile" hidden>Mở trang Admin</button>
+          <button class="btn btn-danger" type="button" id="logoutBtn">Đăng xuất</button>
+        </div>
+      </form>
+      <h3 class="sub-heading">Lịch sử đơn hàng gần đây</h3>
+      <div id="myOrdersList" class="my-orders-list"></div>
+    </section>
+  </div>
+
+  <!-- BẢNG QUẢN TRỊ ADMIN (CRUD + ĐƠN HÀNG + THỐNG KÊ) -->
+  <section class="admin-panel" id="adminPanel" hidden>
+    <div class="admin-panel-head">
+      <div><span class="eyebrow">KHU VỰC QUẢN TRỊ</span><h2>Hệ thống quản lý Food Store</h2></div>
+      <button class="close-button" id="closeAdmin">×</button>
+    </div>
+    <div class="admin-stats">
+      <div><span>Tổng món ăn</span><b id="adminFoodCount">0</b></div>
+      <div><span>Tổng đơn hàng</span><b id="adminOrderCount">0</b></div>
+      <div><span>Tài khoản</span><b id="adminUserCount">0</b></div>
+      <div><span>Doanh thu</span><b id="adminRevenue">0đ</b></div>
+    </div>
+
+    <div class="auth-tabs" style="margin-top: 20px;">
+      <button class="auth-tab active" data-admin-tab="foods">Quản lý món ăn (CRUD)</button>
+      <button class="auth-tab" data-admin-tab="orders">Quản lý đơn hàng</button>
+    </div>
+
+    <div id="adminFoodsTab">
+      <form id="adminFoodForm" class="admin-food-form">
+        <input type="hidden" id="editFoodId">
+        <input id="adminFoodName" placeholder="Tên món ăn *" required>
+        <input id="adminFoodPrice" type="number" min="1000" placeholder="Giá (VNĐ) *" required>
+        <select id="adminFoodCategory">
+          <option value="rice">Cơm</option>
+          <option value="noodle">Phở & Bún</option>
+          <option value="snack">Đồ ăn vặt</option>
+          <option value="drink">Đồ uống</option>
+        </select>
+        <input id="adminFoodDesc" placeholder="Mô tả ngắn món ăn">
+        <input id="adminFoodImage" placeholder="Link ảnh URL (tùy chọn)">
+        <div class="admin-form-btns">
+          <button class="btn btn-primary" type="submit" id="adminFoodSubmitBtn">+ Thêm món</button>
+          <button class="btn btn-light" type="button" id="cancelEditFoodBtn" hidden>Hủy sửa</button>
+        </div>
+      </form>
+      <div id="adminFoodList" class="admin-food-list"></div>
+    </div>
+
+    <div id="adminOrdersTab" hidden>
+      <div id="adminOrderList" class="admin-food-list"></div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
